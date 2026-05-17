@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documentation — Dinova Post Nav For DIVI</title>
+<meta name="description" content="Full documentation for Dinova Post Nav For DIVI v1.0.0 — installation, settings, modes, filter hooks, FAQ, and changelog." />
+<meta name="theme-color" content="#0E0E10" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;700&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ===================== TOP NAV ===================== -->
+<header class="topnav">
+  <div class="wrap topnav__inner">
+    <a href="index.html" class="brandmark" aria-label="Home">
+      <span class="brandmark__glyph">Q</span>
+      <span>Quikdin<span class="brandmark__sub"> · Dinova Post Nav</span></span>
+    </a>
+    <nav class="topnav__links" aria-label="Primary">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#modes">Modes</a>
+      <a href="index.html#developers">Developers</a>
+      <a href="doc.html" aria-current="page">Docs</a>
+      <a href="index.html#download" class="btn btn--primary btn--small">Download <span class="arrow">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== DOC LAYOUT ===================== -->
+<main class="wrap doc-layout">
+
+  <!-- SIDE NAV -->
+  <aside class="docnav" aria-label="Documentation sections">
+    <h4>Get started</h4>
+    <ul>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#install">Installation</a></li>
+      <li><a href="#quickstart">Quick start</a></li>
+    </ul>
+
+    <h4>Settings</h4>
+    <ul>
+      <li><a href="#settings-readmore">Read More</a></li>
+      <li><a href="#settings-pagination">Pagination</a></li>
+      <li><a href="#settings-single">Single Post Nav</a></li>
+    </ul>
+
+    <h4>Behavior</h4>
+    <ul>
+      <li><a href="#theme-builder">Theme Builder</a></li>
+      <li><a href="#native-archives">Native WP archives</a></li>
+      <li><a href="#ajax">AJAX endpoint</a></li>
+      <li><a href="#i18n">Translations</a></li>
+    </ul>
+
+    <h4>Reference</h4>
+    <ul>
+      <li><a href="#filters">Filter hooks</a></li>
+      <li><a href="#options">Option keys</a></li>
+      <li><a href="#debug">Debug mode</a></li>
+    </ul>
+
+    <h4>Help</h4>
+    <ul>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#changelog">Changelog</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul>
+  </aside>
+
+  <!-- DOC BODY -->
+  <article class="doc-content">
+
+    <p class="eyebrow"><span class="num">v1.0.0</span>Documentation</p>
+    <h1 class="display">Dinova <em>Post&nbsp;Nav</em> For DIVI</h1>
+    <p class="lede">
+      A focused WordPress plugin that upgrades the three pieces of Divi's blog reading experience that haven't really moved in years — Read More, blog pagination, and the prev/next links at the end of a single post.
+    </p>
+
+    <!-- ============== REQUIREMENTS ============== -->
+    <section id="requirements">
+      <h2><span class="num">§ 01</span>Requirements</h2>
+      <ul>
+        <li><strong>WordPress</strong> 6.0 or newer (verified on 6.9.4).</li>
+        <li><strong>PHP</strong> 7.4 or newer (verified on 8.5).</li>
+        <li>The <strong>Divi theme</strong> or the <strong>Divi Builder</strong> plugin (4.x or 5.x). Auto-detected — no setting required. Verified on Divi 4.27.6 and Divi 5.5.1.</li>
+      </ul>
+      <p>The plugin auto-detects Divi via three independent symbols (<code>ET_BUILDER_VERSION</code>, <code>ET_Builder_Element</code>, <code>et_setup_theme()</code>). If none are present an admin notice appears and no frontend hooks register — the settings page stays usable so you can configure ahead of Divi activation.</p>
+    </section>
+
+    <!-- ============== INSTALL ============== -->
+    <section id="install">
+      <h2><span class="num">§ 02</span>Installation</h2>
+      <ol>
+        <li>Download the <code>dinova-post-nav-for-divi.zip</code> from your account.</li>
+        <li>In WordPress admin, go to <strong>Plugins → Add New → Upload Plugin</strong> and upload the zip.</li>
+        <li>Click <strong>Activate</strong>.</li>
+        <li>Open <strong>Dinova Post Nav</strong> from the WordPress sidebar (top-level menu, slotted just below Appearance).</li>
+      </ol>
+      <div class="callout">
+        <strong>Tip.</strong> The plugin works the moment you activate it — defaults are sensible (numbered pagination, prev/next cards with thumbnails, Read More rewrites enabled). Open the settings only when you want to change behavior.
+      </div>
+    </section>
+
+    <!-- ============== QUICK START ============== -->
+    <section id="quickstart">
+      <h2><span class="num">§ 03</span>Quick start</h2>
+      <p>The settings live under <strong>Dinova Post Nav</strong> as a three-tab page:</p>
+      <ul>
+        <li><strong>Read More</strong> — controls the <code>a.more-link</code> anchor on Divi Blog modules and (optionally) on native WP archives.</li>
+        <li><strong>Pagination</strong> — switches the pagination mode and exposes the per-mode options.</li>
+        <li><strong>Single Post Nav</strong> — chooses one of three layouts for the prev/next block at the bottom of a single post.</li>
+      </ul>
+      <p>Each tab can be enabled independently. Toggle the master switch off on any tab to restore stock Divi behavior for that feature only.</p>
+    </section>
+
+    <!-- ============== READ MORE ============== -->
+    <section id="settings-readmore">
+      <h2><span class="num">§ 04</span>Settings — Read More</h2>
+      <p>The Read More tab controls every <code>a.more-link</code> anchor Divi outputs from a Blog, Posts, or Blog Extras module, plus the optional injection on native WordPress archives that bypass those modules.</p>
+
+      <h3>Available options</h3>
+      <table class="opt-table">
+        <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>qdpn_readmore_enable</td><td>bool</td><td>on</td><td>Master switch for the whole feature.</td></tr>
+          <tr><td>qdpn_readmore_text</td><td>string</td><td>"Continue Reading →"</td><td>Global replacement text. Each post can override this individually.</td></tr>
+          <tr><td>qdpn_readmore_hide</td><td>bool</td><td>off</td><td>Removes the anchor entirely — useful for tile/grid layouts.</td></tr>
+          <tr><td>qdpn_readmore_css_class</td><td>string</td><td>—</td><td>Extra CSS class appended to the anchor (letters, numbers, hyphens, underscores).</td></tr>
+          <tr><td>qdpn_readmore_per_post_override</td><td>bool</td><td>on</td><td>Adds a meta box on the Edit Post screen for per-post text.</td></tr>
+          <tr><td>qdpn_readmore_native_wp_enable</td><td>bool</td><td>off</td><td>Also append Read More on excerpts on /blog/, categories, tags, search.</td></tr>
+          <tr><td>qdpn_readmore_bg_color</td><td>hex</td><td>#7F77DD</td><td>Background colour for the styled anchor.</td></tr>
+          <tr><td>qdpn_readmore_text_color</td><td>hex</td><td>#FFFFFF</td><td>Text colour.</td></tr>
+          <tr><td>qdpn_readmore_padding</td><td>string</td><td>8px 18px</td><td>CSS padding shorthand (px / em / rem / % / vw / vh).</td></tr>
+          <tr><td>qdpn_readmore_radius</td><td>int</td><td>4</td><td>Corner radius in pixels (0–60).</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Per-post override</h3>
+      <p>With <strong>Allow per-post override</strong> on, the Edit Post screen gains a sidebar meta box called <em>Read More Override</em>. Anything typed there replaces the global text on that post only. Leave it empty to fall back to the global setting.</p>
+      <div class="callout"><strong>Note.</strong> The meta box only shows on the classic <code>post</code> post type. Custom post types are not currently supported.</div>
+
+      <h3>Hide entirely</h3>
+      <p>Toggle <strong>Hide Read More entirely</strong> when your card design doesn't need a CTA — for example, a 3-column grid where the whole card is already clickable. Hidden anchors are removed in the DOM, not just CSS-hidden, so they don't show up in screen readers either.</p>
+    </section>
+
+    <!-- ============== PAGINATION ============== -->
+    <section id="settings-pagination">
+      <h2><span class="num">§ 05</span>Settings — Pagination</h2>
+      <p>Picks one of five modes for every <em>Divi Blog module</em> render, every <em>Theme Builder body-template archive</em> render, and (optionally) native WordPress archives.</p>
+
+      <h3>Modes at a glance</h3>
+      <table class="opt-table">
+        <thead><tr><th>ID</th><th>Mode</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>numbered</td><td>Numbered</td><td>Standard numeric pager. JSON-LD BreadcrumbList microdata included.</td></tr>
+          <tr><td>numbered_prev_next</td><td>Numbered + Prev/Next</td><td>Numbers framed by directional controls. Keyboard left/right navigation.</td></tr>
+          <tr><td>prev_next_only</td><td>Prev/Next only</td><td>Two-button nav with current/total summary in the middle.</td></tr>
+          <tr><td>load_more</td><td>Load More (AJAX)</td><td>One button fetches the next page over REST and appends.</td></tr>
+          <tr><td>infinite_scroll</td><td>Infinite Scroll (AJAX)</td><td>IntersectionObserver auto-loads with a manual fallback after N pages.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Common options (every mode)</h3>
+      <table class="opt-table">
+        <thead><tr><th>Option</th><th>Range</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>qdpn_pagination_enable</td><td>bool</td><td>Master switch.</td></tr>
+          <tr><td>qdpn_pagination_mode</td><td>enum</td><td>One of the mode IDs above.</td></tr>
+          <tr><td>qdpn_pagination_accent_color</td><td>hex</td><td>Accent colour for buttons + current-page state.</td></tr>
+          <tr><td>qdpn_pagination_btn_radius</td><td>0–24</td><td>Button corner radius in pixels.</td></tr>
+          <tr><td>qdpn_pagination_apply_to_native_wp</td><td>bool</td><td>Also style stock <code>paginate_links()</code> and Divi's <code>index.php</code> pager.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Numbered modes (numbered, numbered + prev/next, prev/next only)</h3>
+      <table class="opt-table">
+        <thead><tr><th>Option</th><th>Range</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>qdpn_pagination_mid_size</td><td>1–5</td><td>How many numbers around the current page.</td></tr>
+          <tr><td>qdpn_pagination_end_size</td><td>0–3</td><td>How many numbers at the edges before / after the dots.</td></tr>
+          <tr><td>qdpn_pagination_prev_text</td><td>string</td><td>Previous-button label (e.g. «).</td></tr>
+          <tr><td>qdpn_pagination_next_text</td><td>string</td><td>Next-button label (e.g. »).</td></tr>
+          <tr><td>qdpn_pagination_show_jump</td><td>bool</td><td>Adds an inline "Go to page" input.</td></tr>
+          <tr><td>qdpn_pagination_show_count</td><td>bool</td><td>Adds a "Page X of Y" line.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Load More options</h3>
+      <table class="opt-table">
+        <thead><tr><th>Option</th><th>Range</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>qdpn_loadmore_button_text</td><td>string</td><td>Default button label.</td></tr>
+          <tr><td>qdpn_loadmore_loading_text</td><td>string</td><td>Label during fetch.</td></tr>
+          <tr><td>qdpn_loadmore_no_more_text</td><td>string</td><td>End-of-list message.</td></tr>
+          <tr><td>qdpn_loadmore_show_progress</td><td>bool</td><td>Show "Showing X of Y posts" beneath the button.</td></tr>
+          <tr><td>qdpn_loadmore_progress_format</td><td>string</td><td>Format string. Supports <code>%current%</code> and <code>%total%</code>.</td></tr>
+          <tr><td>qdpn_loadmore_scroll_to_new</td><td>bool</td><td>Scroll to the first newly-loaded post after each load.</td></tr>
+          <tr><td>qdpn_loadmore_update_url</td><td>bool</td><td>Update the URL via <code>history.replaceState</code> after each load.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Infinite Scroll options</h3>
+      <table class="opt-table">
+        <thead><tr><th>Option</th><th>Range</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>qdpn_infinite_threshold_px</td><td>100–2000</td><td>Pixels from viewport bottom that trigger the next auto-load.</td></tr>
+          <tr><td>qdpn_infinite_max_auto_pages</td><td>0–20</td><td>Maximum consecutive auto-loads before the manual fallback button takes over.</td></tr>
+          <tr><td>qdpn_infinite_fallback_button_text</td><td>string</td><td>Label for the manual fallback button.</td></tr>
+          <tr><td>qdpn_infinite_end_message</td><td>string</td><td>End-of-list message.</td></tr>
+          <tr><td>qdpn_infinite_back_to_top</td><td>bool</td><td>Show a back-to-top button.</td></tr>
+          <tr><td>qdpn_infinite_update_url</td><td>bool</td><td>Update URL via <code>history.replaceState</code> after each auto-load.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--warn">
+        <strong>Why the auto-load cap matters.</strong> Setting <em>max auto pages</em> to 0 disables the cap. Doing so on a long archive means visitors can never reach your footer — the page keeps growing as they scroll. Leave the default of 5 or set it to a number that makes sense for your archive length.
+      </div>
+    </section>
+
+    <!-- ============== SINGLE POST NAV ============== -->
+    <section id="settings-single">
+      <h2><span class="num">§ 06</span>Settings — Single Post Nav</h2>
+      <p>Replaces the stock previous/next links at the bottom of a single post with one of three layouts. Auto-injected on stock <code>single.php</code>; rendered inline where a Divi Post Nav module exists.</p>
+
+      <h3>Layouts</h3>
+      <table class="opt-table">
+        <thead><tr><th>ID</th><th>Layout</th><th>When to choose it</th></tr></thead>
+        <tbody>
+          <tr><td>card_thumb</td><td>Card with thumbnail</td><td>You have featured images on every post and want them as visual anchors.</td></tr>
+          <tr><td>card_minimal</td><td>Card minimal</td><td>Same card structure, no featured image — clean for editorial blogs without thumbs.</td></tr>
+          <tr><td>text</td><td>Text-only row</td><td>Minimal visual weight; just a left/right pair of text links.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Options</h3>
+      <table class="opt-table">
+        <thead><tr><th>Option</th><th>Range</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>qdpn_single_enable</td><td>bool</td><td>Master switch.</td></tr>
+          <tr><td>qdpn_single_mode</td><td>enum</td><td>One of the three IDs above.</td></tr>
+          <tr><td>qdpn_single_auto_inject</td><td>bool</td><td>Inject the cards at the end of the post content on stock single.php when no Post Nav module is present.</td></tr>
+          <tr><td>qdpn_single_show_category</td><td>bool</td><td>Render a category chip on each card.</td></tr>
+          <tr><td>qdpn_single_show_reading_time</td><td>bool</td><td>Render an "N min read" line (200 wpm estimate).</td></tr>
+          <tr><td>qdpn_single_same_category</td><td>bool</td><td>Restrict adjacency to posts in the same category.</td></tr>
+          <tr><td>qdpn_single_title_length</td><td>20–200</td><td>Character cap on each post title.</td></tr>
+          <tr><td>qdpn_single_prev_label</td><td>string</td><td>"Previous Post" label.</td></tr>
+          <tr><td>qdpn_single_next_label</td><td>string</td><td>"Next Post" label.</td></tr>
+          <tr><td>qdpn_single_accent_color</td><td>hex</td><td>Accent colour used for the arrow + label.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Deduplication</h3>
+      <p>The auto-inject is smart about not doubling up. Before emitting the cards, it scans:</p>
+      <ol>
+        <li>The current post's <code>post_content</code> for <code>[et_pb_post_nav</code> (D4) or <code>&lt;!-- wp:divi/post-nav</code> (D5).</li>
+        <li>Every enabled Theme Builder layout (header, body, footer) for the same tokens.</li>
+        <li>A request-scoped "already rendered" flag set by the filter replacement.</li>
+      </ol>
+      <p>If any of those find a Post Nav module, the auto-inject skips and lets the filter replacement handle the swap at the module's actual position. Net result: exactly one prev/next block per single post page, regardless of how Theme Builder is configured.</p>
+    </section>
+
+    <!-- ============== THEME BUILDER ============== -->
+    <section id="theme-builder">
+      <h2><span class="num">§ 07</span>Theme Builder</h2>
+      <p>Everything works inside Theme Builder body, header, and footer templates the same way it works on the corresponding regular pages:</p>
+      <ul>
+        <li>If your <strong>body template</strong> uses a Divi Blog module, the pagination mode you've chosen replaces the module's default pager.</li>
+        <li>If your <strong>body template</strong> uses a Divi Post Nav module on single posts, the layout you've chosen replaces the module's default output.</li>
+        <li>If your <strong>body template</strong> doesn't include a Post Nav module, the cards auto-inject after the post content the same as on stock single.php.</li>
+      </ul>
+      <p>Divi 5 native blocks are detected via the <code>divi_module_wrapper_render</code> filter; nothing changes from the editor's perspective.</p>
+    </section>
+
+    <!-- ============== NATIVE ARCHIVES ============== -->
+    <section id="native-archives">
+      <h2><span class="num">§ 08</span>Native WP archives</h2>
+      <p>Many Divi sites serve their <code>/blog/</code>, category, tag, author, and search archives directly from the theme's <code>index.php</code> — bypassing the Divi Blog module entirely. The plugin handles that path via two complementary entry points:</p>
+      <ol>
+        <li><strong><code>navigation_markup_template</code></strong> — filters core's <code>get_the_posts_navigation()</code> markup template, so pages that use that helper see the styled pager.</li>
+        <li><strong><code>loop_end</code></strong> — emits a pager wrapper directly below the main loop on archives that don't go through the markup filter at all, and hides Divi's default <code>.pagination.clearfix</code> block via a tiny vanilla-JS sibling-scan.</li>
+      </ol>
+      <p>The "Apply to native WP archives" master switch on the Pagination tab gates both paths.</p>
+    </section>
+
+    <!-- ============== AJAX ============== -->
+    <section id="ajax">
+      <h2><span class="num">§ 09</span>AJAX endpoint</h2>
+      <p>Load More and Infinite Scroll modes both ride a custom REST route.</p>
+      <table class="opt-table">
+        <tbody>
+          <tr><td>Endpoint</td><td><code>GET /wp-json/qdpn/v1/posts</code></td></tr>
+          <tr><td>Auth</td><td>Public — verified by <code>X-WP-Nonce</code> against <code>wp_rest</code></td></tr>
+          <tr><td>Rate limit</td><td>60 requests per minute per hashed-IP. HTTP 429 with <code>Retry-After: 60</code> when over.</td></tr>
+          <tr><td>Params</td><td><code>page</code> (integer, ≥ 1), <code>context</code> (UUID returned in the first page render)</td></tr>
+          <tr><td>Response</td><td>JSON: <code>html</code>, <code>has_more</code>, <code>current_page</code>, <code>total_pages</code>, <code>total_posts</code>, <code>posts_in_response</code></td></tr>
+        </tbody>
+      </table>
+      <p>The <code>context</code> param is the only state the endpoint reads — it's a UUID for a request-time transient containing the originating module's attributes or the originating archive's whitelisted query vars. Transients expire after one hour. Without a valid context the endpoint returns HTTP 410.</p>
+      <p>The frontend JS retries on transient errors with exponential backoff, then degrades to a plain <code>&lt;a&gt;</code> link to the next page after three consecutive failures so the visitor is never stuck.</p>
+    </section>
+
+    <!-- ============== I18N ============== -->
+    <section id="i18n">
+      <h2><span class="num">§ 10</span>Translations</h2>
+      <p>Two layers cover translation:</p>
+      <ol>
+        <li><strong>Standard gettext</strong> — every UI string passes through <code>__()</code> / <code>esc_html__()</code> with text domain <code>dinova-post-nav-for-divi</code>. The translation template ships at <code>languages/dinova-post-nav-for-divi.pot</code>.</li>
+        <li><strong>WPML / Polylang</strong> — translator-facing option values (Read More text, Prev/Next labels, Load More button text, etc.) are registered with the WPML string registry on save and piped through <code>wpml_translate_single_string</code> on output. Polylang implements the same hook pair through its compat layer, so a single integration covers both plugins. With neither installed the filter is a pass-through and the raw option value is returned unchanged.</li>
+      </ol>
+    </section>
+
+    <!-- ============== FILTERS ============== -->
+    <section id="filters">
+      <h2><span class="num">§ 11</span>Filter hooks</h2>
+      <p>Every public filter the plugin exposes is documented inline in the source with a proper docblock. The most commonly-used one is the module slug list:</p>
+
+      <h3>qdpn_blog_module_slugs</h3>
+      <p>Filters the list of Divi render slugs that emit <code>&lt;a class="more-link"&gt;</code> anchors. Add custom post-listing module slugs here to make the Read More rewriter target them too.</p>
+      <div class="codeblock">
+        <div class="codeblock__head">
+          <span>php · functions.php</span>
+          <span>qdpn_blog_module_slugs</span>
+        </div>
+<pre><span class="c-key">add_filter</span>( <span class="c-str">'qdpn_blog_module_slugs'</span>, <span class="c-key">function</span> ( <span class="c-fn">$slugs</span> ) {
+    <span class="c-fn">$slugs</span>[] = <span class="c-str">'my_custom_blog_module'</span>;
+    <span class="c-key">return</span> <span class="c-fn">$slugs</span>;
+} );</pre>
+      </div>
+    </section>
+
+    <!-- ============== OPTIONS ============== -->
+    <section id="options">
+      <h2><span class="num">§ 12</span>Option keys</h2>
+      <p>All settings persist as standard WordPress options with the <code>qdpn_</code> prefix. They are grouped into three option groups, one per settings tab, so saving on one tab cannot clobber the others. <code>uninstall.php</code> removes every key plus the per-post override meta and all AJAX transients.</p>
+      <p>For the full list of option keys and their defaults, see <a href="#settings-readmore">§4</a>, <a href="#settings-pagination">§5</a>, and <a href="#settings-single">§6</a> above.</p>
+    </section>
+
+    <!-- ============== DEBUG ============== -->
+    <section id="debug">
+      <h2><span class="num">§ 13</span>Debug mode</h2>
+      <p>Diagnostic logging is opt-in. Both of these need to be true in <code>wp-config.php</code> before the plugin will write anything to disk:</p>
+      <div class="codeblock">
+        <div class="codeblock__head">
+          <span>php · wp-config.php</span>
+          <span>both required</span>
+        </div>
+<pre><span class="c-key">define</span>( <span class="c-str">'WP_DEBUG'</span>, <span class="c-key">true</span> );
+<span class="c-key">define</span>( <span class="c-str">'QDPN_DEBUG_LOG'</span>, <span class="c-key">true</span> );</pre>
+      </div>
+      <p>With both set, the plugin writes to <code>wp-content/qdpn-debug.log</code>. Without <code>QDPN_DEBUG_LOG</code> the log function is a no-op even if <code>WP_DEBUG</code> is on, so staging sites that turn on <code>WP_DEBUG</code> globally don't accidentally accumulate plugin debug entries.</p>
+      <p>Logged-in administrators can also append <code>?qdpn_debug=1</code> to any frontend URL for an in-memory diagnostic mode (no file write, no telemetry). Anonymous visitors cannot trigger this — the URL flag is gated by <code>current_user_can( 'manage_options' )</code>.</p>
+    </section>
+
+    <!-- ============== TROUBLESHOOTING ============== -->
+    <section id="troubleshooting">
+      <h2><span class="num">§ 14</span>Troubleshooting</h2>
+
+      <h3>The new pagination isn't appearing</h3>
+      <ol>
+        <li>Confirm <strong>Pagination → Enable custom pagination</strong> is on.</li>
+        <li>If you're on a stock WP archive (not a Divi Blog module page), confirm <strong>Apply to native WP archives</strong> is on too.</li>
+        <li>Visit the page with <code>?qdpn_debug=1</code> as an admin. Inspect the page source for <code>data-qdpn-pager</code> attribute — its absence means the filter didn't fire; presence means the filter fired but CSS may be hiding the result.</li>
+      </ol>
+
+      <h3>Read More text didn't change</h3>
+      <ol>
+        <li>Did Divi cache the page? Clear Divi's Static CSS &amp; cache from <strong>Divi → Theme Options → Builder → Advanced</strong>.</li>
+        <li>If using a per-post override, confirm the meta box exists on the Edit Post screen and that you've saved the post since editing the field.</li>
+        <li>Confirm the module you're looking at is in the <code>qdpn_blog_module_slugs</code> list — a custom blog module needs the filter (see <a href="#filters">§11</a>).</li>
+      </ol>
+
+      <h3>Infinite Scroll never advances past the first auto-load cap</h3>
+      <p>That's the design. After <code>qdpn_infinite_max_auto_pages</code> consecutive auto-loads the observer disconnects and exposes a manual button. Set the cap to a higher number — or to 0 for unlimited — if your archive is long and your visitors will actually keep scrolling.</p>
+
+      <h3>The cards show on a post that already has a Post Nav module</h3>
+      <p>That should never happen because of the deduplication logic in <a href="#settings-single">§6</a>. If it does, confirm the module's render slug is exactly <code>et_pb_post_nav</code> (D4) or <code>divi/post-nav</code> (D5). Custom-renamed modules won't be detected.</p>
+    </section>
+
+    <!-- ============== FAQ ============== -->
+    <section id="faq">
+      <h2><span class="num">§ 15</span>Frequently asked</h2>
+      <h3>Does the plugin work with caching plugins?</h3>
+      <p>Yes — the server-rendered output is the source of truth, and cached HTML works exactly as it would without the plugin. Only the AJAX (Load More / Infinite Scroll) modes touch the server beyond first load, and those calls bypass page caches because they go through the REST API.</p>
+
+      <h3>Does it work with custom post types?</h3>
+      <p>Pagination and Single Post Nav: yes, on archives. Read More: only on the <code>post</code> post type's meta box. CPT support for the per-post override meta box is queued for v1.1.</p>
+
+      <h3>Can I use my own templates?</h3>
+      <p>v1.0 doesn't expose template overrides. The five pagination templates and three single-nav templates live in <code>templates/</code> and you can fork the plugin to swap them, but there is no <code>themes/your-theme/dinova-post-nav/</code> override path yet.</p>
+    </section>
+
+    <!-- ============== CHANGELOG ============== -->
+    <section id="changelog">
+      <h2><span class="num">§ 16</span>Changelog</h2>
+      <h3>1.0.0 — 2026-05-17</h3>
+      <ul>
+        <li>Initial release.</li>
+        <li>Smart Read More: global text override, per-post override meta box, hide-entirely mode, custom CSS class, button styling, opt-in native WP archive injection.</li>
+        <li>Blog pagination: five modes — Numbered, Numbered + Prev/Next, Prev/Next Only, Load More (AJAX), Infinite Scroll (AJAX).</li>
+        <li>Single Post navigation: three modes — Card with Thumbnail, Card Minimal, Text.</li>
+        <li>REST endpoint <code>qdpn/v1/posts</code> with nonce verification and per-IP rate limiting.</li>
+        <li>Divi 4 + Divi 5 render-path support.</li>
+        <li>Theme Builder body/header/footer compatibility.</li>
+        <li>WPML / Polylang integration.</li>
+        <li>Multisite-aware uninstall.</li>
+        <li>Translation template at <code>languages/dinova-post-nav-for-divi.pot</code>.</li>
+      </ul>
+    </section>
+
+    <!-- ============== SUPPORT ============== -->
+    <section id="support">
+      <h2><span class="num">§ 17</span>Support</h2>
+      <p>Plugin bugs and feature requests go to <a href="https://quikdin.com/support">quikdin.com/support</a>. When reporting an issue, please include:</p>
+      <ul>
+        <li>WordPress, PHP, and Divi versions.</li>
+        <li>Plugin settings (a screenshot of the Pagination tab is usually enough).</li>
+        <li>The URL where the problem occurs.</li>
+        <li>Any other navigation/cache/AJAX plugins active on the site.</li>
+        <li>If you can reproduce with <code>?qdpn_debug=1</code> appended (while logged in as an admin), the contents of <code>wp-content/qdpn-debug.log</code> after <code>QDPN_DEBUG_LOG</code> is set.</li>
+      </ul>
+    </section>
+
+  </article>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__col">
+        <div class="brandmark" style="margin-bottom: 1rem;">
+          <span class="brandmark__glyph">Q</span>
+          <span>Quikdin</span>
+        </div>
+        <p class="footer__intro">
+          A small studio shipping focused WordPress plugins. We build the things we wish someone else already had.
+        </p>
+      </div>
+      <div class="footer__col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#modes">Modes</a></li>
+          <li><a href="index.html#developers">Developers</a></li>
+          <li><a href="index.html#download">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="doc.html">Documentation</a></li>
+          <li><a href="doc.html#filters">Filter hooks</a></li>
+          <li><a href="doc.html#changelog">Changelog</a></li>
+          <li><a href="doc.html#support">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://quikdin.com">Quikdin.com</a></li>
+          <li><a href="https://quikdin.com/contact">Contact</a></li>
+          <li><a href="#">License</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Quikdin · Released under GPLv2 or later</span>
+      <span>Dinova Post Nav For DIVI · v1.0.0</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
